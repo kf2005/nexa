@@ -1,0 +1,227 @@
+/* ========= YOUR (polished) POMODORO CSS ========= */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+/* ✨ Smooth transitions for dark mode switch */
+body, body * {
+    transition: background .4s ease, color .4s ease, box-shadow .4s ease, text-shadow .4s ease, border .4s ease;
+}
+.container { text-align: center; margin-top: 70px; }
+h1 { margin-bottom: 12px; color: #fff; text-shadow: 0 0 12px rgba(255,182,193,.9); }
+.subhead { margin: 0 0 16px; opacity: .9; font-size: .95rem; }
+.timer-wrapper { position: relative; width: 220px; height: 220px; margin: 10px auto 16px; }
+#timer-display {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    font-size: 2.2em; font-weight: bold; color: #ff4b91;
+    text-shadow: 0 0 8px rgba(255,255,255,.8);
+}
+.progress-ring__circle {
+    fill: none; stroke: #fff; stroke-linecap: round;
+    transform: rotate(-90deg); transform-origin: 50% 50%;
+    stroke-dasharray: 565; stroke-dashoffset: 0; transition: stroke-dashoffset .3s linear;
+}
+.mode-buttons, .buttons, .inputs, .meta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+.mode-btn, .buttons button {
+    background: linear-gradient(135deg, #ff4b91, #ff9fbd); color: #fff; border: none; padding: 8px 14px;
+    border-radius: 25px; font-size: .95em; cursor: pointer; transition: .25s; box-shadow: 0 4px 15px rgba(255,110,196,.5);
+}
+.mode-btn.active { border: 2px solid #fff; }
+.buttons button:hover, .mode-btn:hover {
+    transform: translateY(-2px) scale(1.03); background: linear-gradient(135deg,#ff6fae,#ffc6da);
+    box-shadow: 0 6px 20px rgba(255,182,193,.8);
+}
+.inputs { margin: 8px 0 6px; }
+.inputs input {
+    padding: 8px; border: none; border-radius: 8px; outline: none; background: rgba(255,255,255,.85);
+    color: #ff4b91; font-weight: bold;
+}
+.inputs input::placeholder { color: #ff9fbd; font-weight: normal; }
+.meta-row { margin-top: 8px; font-size: .9rem; gap: 14px; opacity: .95; }
+.meta-pill {
+    padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.2); backdrop-filter: blur(4px);
+    display: inline-flex; align-items: center; gap: 6px;
+}
+#custom-alert {
+    position: fixed; inset: 0; background: rgba(255,192,203,.5);
+    display: none; justify-content: center; align-items: center; z-index: 9999;
+}
+.alert-box {
+    background: #fff; color: #ff4b91; padding: 20px; border-radius: 15px; text-align: center; width: 320px;
+    box-shadow: 0 4px 20px rgba(255,110,196,.6);
+}
+.alert-box button {
+    margin-top: 15px; padding: 8px 15px; background: linear-gradient(135deg,#ff4b91,#ff9fbd);
+    border: none; border-radius: 25px; color: white; cursor: pointer; transition: .3s;
+}
+.alert-box button:hover { background: linear-gradient(135deg,#ff6fae,#ffc6da); }
+
+/* 🌸 Glam Nav Bar */
+.nav-bar {
+    position: fixed; top: 0; left: 0; width: 100%;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,192,203,.6); backdrop-filter: blur(10px);
+    padding: 10px 20px; z-index: 1000; box-shadow: 0 4px 20px rgba(255,110,196,.4);
+}
+.nav-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.nav-right { display: flex; align-items: center; }
+.nav-btn {
+    position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+    font-size: 14px; font-weight: 500; color: #fff; text-decoration: none; letter-spacing: .4px;
+    border: 2px solid transparent; border-radius: 25px; background: linear-gradient(135deg,#ff4b91,#ff9fbd);
+    box-shadow: 0 0 15px rgba(255,110,196,.5); transition: all .3s ease-in-out; overflow: hidden;
+}
+.nav-btn::before {
+    content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,.6), transparent); transform: skewX(-25deg);
+}
+.nav-btn:hover::before { left: 130%; transition: left .8s ease-in-out; }
+.nav-btn:hover {
+    transform: translateY(-3px) scale(1.05); box-shadow: 0 4px 20px rgba(255,110,196,.8);
+    background: linear-gradient(135deg,#ff6fae,#ffc6da); border: 2px solid #fff;
+}
+.nav-btn i { font-size: 1.1rem; }
+
+/* Dark mode toggle */
+.switch { position: relative; display: inline-block; width: 55px; height: 28px; margin-left: 15px; margin-right: 10px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+    position: absolute; cursor: pointer; inset: 0;
+    background: linear-gradient(135deg,#ffb347,#ffcc33); transition: .4s; border-radius: 34px;
+    box-shadow: 0 0 6px rgba(0,0,0,.3);
+}
+.slider:before {
+    position: absolute; content: ""; height: 22px; width: 22px; left: 3px; bottom: 3px;
+    background-color: white; border-radius: 50%; transition: .4s; box-shadow: 0 2px 5px rgba(0,0,0,.2);
+}
+.switch input:checked + .slider { background: linear-gradient(135deg,#4a00e0,#000000); }
+.switch input:checked + .slider:before { transform: translateX(26px); background-color: #f8f9fa; }
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;          /* allow wrapping into rows */
+    justify-content: center;  /* center align buttons */
+    gap: 14px 18px;           /* row-gap 14px, column-gap 18px */
+    margin-top: 18px;         /* add space above */
+}
+
+.buttons button {
+    flex: 1 1 auto;           /* let them resize naturally */
+    min-width: 110px;         /* keeps a decent minimum size */
+    padding: 10px 16px;       /* a bit more padding */
+}
+/* Hamburger button */
+.hamburger {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  font-size: 24px;
+  background: transparent;
+  border: none;
+  color: #ff4b91;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+/* Side panel styles */
+#side-panel {
+  position: fixed;
+  top: 0;
+  left: -100%; /* hidden by default */
+  width: 280px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 2px 0 12px rgba(0,0,0,0.2);
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+  overflow-y: auto;
+}
+
+#side-panel.open {
+  left: 0; /* slides in */
+}
+
+#side-panel h2 {
+  text-align: center;
+  color: #ff4b91;
+  margin-bottom: 15px;
+}
+
+.history-date {
+  font-weight: bold;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  color: #444;
+}
+.history-item {
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.6);
+}
+#clrhis { display: flex; gap: 10px; flex-wrap: wrap; }
+#clrhis {
+    position: relative; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px;
+    font-size: 14px; font-weight: 500; color: #fff; text-decoration: none; letter-spacing: .4px;
+    border: 2px solid transparent; border-radius: 25px; background: linear-gradient(135deg,#ff4b91,#ff9fbd);
+    box-shadow: 0 0 15px rgba(255,110,196,.5); transition: all .3s ease-in-out; overflow: hidden;
+}
+#clrhis::before {
+    content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+    background: linear-gradient(120deg, rgba(255,255,255,.6), transparent); transform: skewX(-25deg);
+}
+#clrhis:hover::before { left: 130%; transition: left .8s ease-in-out; }
+#clrhis:hover {
+    transform: translateY(-3px) scale(1.05); box-shadow: 0 4px 20px rgba(255,110,196,.8);
+    background: linear-gradient(135deg,#ff6fae,#ffc6da); border: 2px solid #fff;
+}
+
+
+/* 🌑 Dark Mode Styling */
+body.dark-mode { background: linear-gradient(135deg, #000000, #2b0000); color: #f5f5f5; }
+body.dark-mode h1 { color: #ff4b91; text-shadow: 0 0 12px rgba(255,64,129,.8); }
+body.dark-mode #timer-display { color: #ff9fbd; text-shadow: 0 0 8px rgba(255,110,196,.7); }
+body.dark-mode .inputs input { background: rgba(50,0,0,.8); color: #ff9fbd; }
+body.dark-mode .inputs input::placeholder { color: #b85a72; }
+body.dark-mode .buttons button, body.dark-mode .mode-btn { background: linear-gradient(135deg, #800000, #b30047); box-shadow: 0 4px 15px rgba(179,0,71,.5); }
+body.dark-mode .buttons button:hover, body.dark-mode .mode-btn:hover { background: linear-gradient(135deg, #a00000, #ff0057); box-shadow: 0 6px 20px rgba(255,0,87,.7); }
+body.dark-mode #custom-alert { background: rgba(0,0,0,.7); }
+body.dark-mode .alert-box { background: #1a0000; color: #ff9fbd; box-shadow: 0 4px 20px rgba(179,0,71,.6); }
+body.dark-mode .alert-box button { background: linear-gradient(135deg, #800000, #b30047); }
+body.dark-mode .alert-box button:hover { background: linear-gradient(135deg, #a00000, #ff0057); }
+body.dark-mode .nav-bar { background: rgba(20,0,0,.8); box-shadow: 0 4px 20px rgba(179,0,71,.6); }
+body.dark-mode .nav-btn { background: linear-gradient(135deg, #800000, #b30047); box-shadow: 0 0 15px rgba(179,0,71,.5); }
+body.dark-mode .nav-btn:hover { background: linear-gradient(135deg, #a00000, #ff0057); box-shadow: 0 4px 20px rgba(255,0,87,.8); border: 2px solid #fff; }
+/* 🌸 Smooth transition for side panel */
+#side-panel {
+  transition: left 0.3s ease, background 0.4s ease, color 0.4s ease;
+}
+
+/* 🌑 Dark mode for side panel */
+body.dark-mode #side-panel {
+  background: rgba(20, 0, 0, 0.95);
+  color: #f5f5f5;
+  box-shadow: 2px 0 12px rgba(179,0,71,0.6);
+}
+
+body.dark-mode #side-panel h2 {
+  color: #ff9fbd;
+}
+
+body.dark-mode .history-item {
+  background: rgba(50, 0, 0, 0.6);
+  color: #ff9fbd;
+}
+
+body.dark-mode .history-date {
+  color: #ccc;
+}
+body.dark-mode #clrhis { background: linear-gradient(135deg, #800000, #b30047); box-shadow: 0 0 15px rgba(179,0,71,.5); }
+body.dark-mode #clrhis:hover { background: linear-gradient(135deg, #a00000, #ff0057); box-shadow: 0 4px 20px rgba(255,0,87,.8); border: 2px solid #fff; }
